@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hacker Roadmap BR</title>
+  <meta name="description" content="O roadmap definitivo para hacking ético e pentest em português. Do zero ao profissional." />
+  <meta name="keywords" content="hacking ético, pentest, cybersecurity, bug bounty, OWASP, CTF, segurança" />
+  <meta name="author" content="Hacker Roadmap BR" />
+  <meta property="og:title" content="Hacker Roadmap BR" />
+  <meta property="og:description" content="O roadmap definitivo para hacking ético e pentest em português." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Matrix canvas background -->
+  <canvas id="matrix-bg"></canvas>
+
+  <!-- Particles -->
+  <div id="particles-container"></div>
+
+  <!-- Top bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">HACKER</span>
+        <span class="logo-accent">ROADMAP</span>
+        <span class="logo-tag">BR</span>
+        <span class="logo-bracket">]</span>
+      </div>
+    </div>
+    <div class="topbar-center">
+      <div class="terminal-clock" id="terminal-clock">00:00:00</div>
+    </div>
+    <div class="topbar-right">
+      <div class="global-progress-wrap">
+        <span class="progress-label" data-i18n="progress">Progresso</span>
+        <div class="global-progress-bar">
+          <div class="global-progress-fill" id="global-progress-fill"></div>
+        </div>
+        <span class="progress-pct" id="global-pct">0%</span>
+      </div>
+      <button class="lang-btn" id="lang-btn" aria-label="Toggle language">
+        <span id="lang-flag">🇧🇷</span>
+        <span id="lang-label">PT</span>
+      </button>
+      <button class="theme-scan-btn" id="scanlines-btn" title="Toggle scanlines">⣿</button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title" data-i18n="nav_title">MÓDULOS</div>
+      <div class="sidebar-sub">root@hacker:~#</div>
+    </div>
+    <div class="sidebar-search">
+      <input type="text" id="sidebar-search" placeholder="search..." autocomplete="off" />
+      <span class="search-icon">⌕</span>
+    </div>
+    <ul class="sidebar-nav" id="sidebar-nav">
+      <li class="nav-item active" data-module="home">
+        <span class="nav-icon">⌂</span>
+        <span class="nav-text" data-i18n="nav_home">Home</span>
+      </li>
+      <li class="nav-item" data-module="fundamentos">
+        <span class="nav-icon">◈</span>
+        <span class="nav-text" data-i18n="nav_fundamentos">Fundamentos</span>
+        <span class="nav-check" id="check-fundamentos">○</span>
+      </li>
+      <li class="nav-item" data-module="linux">
+        <span class="nav-icon">🐧</span>
+        <span class="nav-text" data-i18n="nav_linux">Linux</span>
+        <span class="nav-check" id="check-linux">○</span>
+      </li>
+      <li class="nav-item" data-module="networking">
+        <span class="nav-icon">⛓</span>
+        <span class="nav-text" data-i18n="nav_networking">Networking</span>
+        <span class="nav-check" id="check-networking">○</span>
+      </li>
+      <li class="nav-item" data-module="webhacking">
+        <span class="nav-icon">🕸</span>
+        <span class="nav-text" data-i18n="nav_webhacking">Web Hacking</span>
+        <span class="nav-check" id="check-webhacking">○</span>
+      </li>
+      <li class="nav-item" data-module="recon">
+        <span class="nav-icon">◎</span>
+        <span class="nav-text" data-i18n="nav_recon">Recon</span>
+        <span class="nav-check" id="check-recon">○</span>
+      </li>
+      <li class="nav-item" data-module="enumeration">
+        <span class="nav-icon">⊞</span>
+        <span class="nav-text" data-i18n="nav_enumeration">Enumeration</span>
+        <span class="nav-check" id="check-enumeration">○</span>
+      </li>
+      <li class="nav-item" data-module="burpsuite">
+        <span class="nav-icon">🔬</span>
+        <span class="nav-text" data-i18n="nav_burp">Burp Suite</span>
+        <span class="nav-check" id="check-burpsuite">○</span>
+      </li>
+      <li class="nav-item" data-module="owasp">
+        <span class="nav-icon">⚠</span>
+        <span class="nav-text" data-i18n="nav_owasp">OWASP Top 10</span>
+        <span class="nav-check" id="check-owasp">○</span>
+      </li>
+      <li class="nav-item" data-module="bugbounty">
+        <span class="nav-icon">💰</span>
+        <span class="nav-text" data-i18n="nav_bugbounty">Bug Bounty</span>
+        <span class="nav-check" id="check-bugbounty">○</span>
+      </li>
+      <li class="nav-item" data-module="privesc">
+        <span class="nav-icon">⬆</span>
+        <span class="nav-text" data-i18n="nav_privesc">Privilege Escalation</span>
+        <span class="nav-check" id="check-privesc">○</span>
+      </li>
+      <li class="nav-item" data-module="redteam">
+        <span class="nav-icon">⚔</span>
+        <span class="nav-text" data-i18n="nav_redteam">Red Team</span>
+        <span class="nav-check" id="check-redteam">○</span>
+      </li>
+      <li class="nav-item" data-module="activedirectory">
+        <span class="nav-icon">🗂</span>
+        <span class="nav-text" data-i18n="nav_ad">Active Directory</span>
+        <span class="nav-check" id="check-activedirectory">○</span>
+      </li>
+      <li class="nav-item" data-module="wireless">
+        <span class="nav-icon">📡</span>
+        <span class="nav-text" data-i18n="nav_wireless">Wireless</span>
+        <span class="nav-check" id="check-wireless">○</span>
+      </li>
+      <li class="nav-item" data-module="wordlists">
+        <span class="nav-icon">📝</span>
+        <span class="nav-text" data-i18n="nav_wordlists">Wordlists</span>
+        <span class="nav-check" id="check-wordlists">○</span>
+      </li>
+      <li class="nav-item" data-module="ferramentas">
+        <span class="nav-icon">🔧</span>
+        <span class="nav-text" data-i18n="nav_ferramentas">Ferramentas</span>
+        <span class="nav-check" id="check-ferramentas">○</span>
+      </li>
+      <li class="nav-item" data-module="labs">
+        <span class="nav-icon">🧪</span>
+        <span class="nav-text" data-i18n="nav_labs">Labs &amp; CTFs</span>
+        <span class="nav-check" id="check-labs">○</span>
+      </li>
+      <li class="nav-item" data-module="certs">
+        <span class="nav-icon">🏆</span>
+        <span class="nav-text" data-i18n="nav_certs">Certificações</span>
+        <span class="nav-check" id="check-certs">○</span>
+      </li>
+      <li class="nav-item" data-module="projetos">
+        <span class="nav-icon">⚙</span>
+        <span class="nav-text" data-i18n="nav_projetos">Projetos Reais</span>
+        <span class="nav-check" id="check-projetos">○</span>
+      </li>
+      <li class="nav-item" data-module="recursos">
+        <span class="nav-icon">📚</span>
+        <span class="nav-text" data-i18n="nav_recursos">Recursos Extras</span>
+        <span class="nav-check" id="check-recursos">○</span>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="sidebar-stats">
+        <span data-i18n="modules_label">Módulos:</span>
+        <span id="completed-count">0</span>/<span id="total-count">19</span>
+      </div>
+      <button class="reset-btn" id="reset-btn" data-i18n="reset_btn">↺ Reset</button>
+    </div>
+  </nav>
+
+  <!-- Overlay -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- Main content -->
+  <main class="main-content" id="main-content">
+    <!-- HOME MODULE -->
+    <section class="module-page active" id="module-home">
+      <div class="hero-section">
+        <div class="hero-glitch-wrap">
+          <h1 class="hero-title glitch" data-text="HACKER ROADMAP BR">HACKER ROADMAP BR</h1>
+        </div>
+        <div class="hero-subtitle terminal-type" id="hero-subtitle"></div>
+        <div class="hero-desc" data-i18n="hero_desc">
+          O roadmap definitivo para hacking ético e pentest em português.<br/>
+          Do zero ao profissional. Estruturado, prático e atualizado.
+        </div>
+        <div class="hero-cta">
+          <button class="cta-btn primary" onclick="navigateTo('fundamentos')" data-i18n="cta_start">
+            ▶ COMEÇAR AGORA
+          </button>
+          <button class="cta-btn secondary" onclick="navigateTo('projetos')" data-i18n="cta_projects">
+            ⚙ VER PROJETOS
+          </button>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" data-target="19">0</div>
+            <div class="stat-label" data-i18n="stat_modules">Módulos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="150">0</div>
+            <div class="stat-label" data-i18n="stat_topics">Tópicos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="80">0</div>
+            <div class="stat-label" data-i18n="stat_tools">Ferramentas</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="30">0</div>
+            <div class="stat-label" data-i18n="stat_projects">Projetos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roadmap visual timeline -->
+      <div class="section-title" data-i18n="roadmap_overview">VISÃO GERAL DO ROADMAP</div>
+      <div class="roadmap-timeline">
+        <div class="timeline-phase">
+          <div class="phase-badge beginner" data-i18n="phase_beginner">INICIANTE</div>
+          <div class="phase-items">
+            <div class="phase-item" onclick="navigateTo('fundamentos')">Fundamentos</div>
+            <div class="phase-item" onclick="navigateTo('linux')">Linux</div>
+            <div class="phase-item" onclick="navigateTo('networking')">Networking</div>
+          </div>
+        </div>
+        <div class="timeline-arrow">→</div>
+        <div class="timeline-phase">
+          <div class="phase-badge intermediate" data-i18n="phase_intermediate">INTERMEDIÁRIO</div>
+          <div class="phase-items">
+            <div class="phase-item" onclick="navigateTo('webhacking')">Web Hacking</div>
+            <div class="phase-item" onclick="navigateTo('recon')">Recon</div>
+            <div class="phase-item" onclick="navigateTo('enumeration')">Enumeration</div>
+            <div class="phase-item" onclick="navigateTo('burpsuite')">Burp Suite</div>
+            <div class="phase-item" onclick="navigateTo('owasp')">OWASP Top 10</div>
+          </div>
+        </div>
+        <div class="timeline-arrow">→</div>
+        <div class="timeline-phase">
+          <div class="phase-badge advanced" data-i18n="phase_advanced">AVANÇADO</div>
+          <div class="phase-items">
+            <div class="phase-item" onclick="navigateTo('bugbounty')">Bug Bounty</div>
+            <div class="phase-item" onclick="navigateTo('privesc')">Priv Esc</div>
+            <div class="phase-item" onclick="navigateTo('redteam')">Red Team</div>
+            <div class="phase-item" onclick="navigateTo('activedirectory')">Active Directory</div>
+          </div>
+        </div>
+        <div class="timeline-arrow">→</div>
+        <div class="timeline-phase">
+          <div class="phase-badge pro" data-i18n="phase_pro">PRO</div>
+          <div class="phase-items">
+            <div class="phase-item" onclick="navigateTo('wireless')">Wireless</div>
+            <div class="phase-item" onclick="navigateTo('projetos')">Projetos</div>
+            <div class="phase-item" onclick="navigateTo('certs')">Certificações</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured certs -->
+      <div class="section-title" data-i18n="certs_section">CERTIFICAÇÕES EM DESTAQUE</div>
+      <div class="certs-grid">
+        <div class="cert-card" onclick="navigateTo('certs')">
+          <div class="cert-level beginner">ENTRY</div>
+          <div class="cert-name">eJPT</div>
+          <div class="cert-org">eLearnSecurity</div>
+          <div class="cert-desc" data-i18n="cert_ejpt">Certificação de entrada ideal para iniciantes em pentest</div>
+        </div>
+        <div class="cert-card" onclick="navigateTo('certs')">
+          <div class="cert-level intermediate">MID</div>
+          <div class="cert-name">PNPT</div>
+          <div class="cert-org">TCM Security</div>
+          <div class="cert-desc" data-i18n="cert_pnpt">Pentest prático com relatório profissional real</div>
+        </div>
+        <div class="cert-card" onclick="navigateTo('certs')">
+          <div class="cert-level advanced">ADV</div>
+          <div class="cert-name">CEH</div>
+          <div class="cert-org">EC-Council</div>
+          <div class="cert-desc" data-i18n="cert_ceh">Certificação reconhecida mundialmente em hacking ético</div>
+        </div>
+        <div class="cert-card gold" onclick="navigateTo('certs')">
+          <div class="cert-level pro">ELITE</div>
+          <div class="cert-name">OSCP</div>
+          <div class="cert-org">Offensive Security</div>
+          <div class="cert-desc" data-i18n="cert_oscp">O padrão ouro do mercado de pentest</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC MODULE PAGES will be injected here by JS -->
+    <div id="dynamic-modules"></div>
+
+  </main>
+
+  <!-- Terminal modal -->
+  <div class="terminal-modal" id="terminal-modal">
+    <div class="terminal-window">
+      <div class="terminal-titlebar">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
+        <span class="terminal-title">root@hacker:~# terminal</span>
+        <button class="terminal-close" id="terminal-close">✕</button>
+      </div>
+      <div class="terminal-body" id="terminal-body"></div>
+      <div class="terminal-input-row">
+        <span class="terminal-prompt">root@hacker:~#</span>
+        <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Terminal open button -->
+  <button class="terminal-fab" id="terminal-fab" title="Open Terminal">
+    <span class="fab-icon">&gt;_</span>
+  </button>
+
+  <!-- Scanlines overlay -->
+  <div class="scanlines" id="scanlines"></div>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
